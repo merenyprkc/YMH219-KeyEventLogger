@@ -1,0 +1,12 @@
+# Derleme çıktıları
+bin/
+obj/
+
+# Visual Studio dosyaları
+.vs/
+*.user
+*.suo
+
+# Araç klasörleri
+.claude/
+CLAUDE.md
