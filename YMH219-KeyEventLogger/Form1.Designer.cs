@@ -1,4 +1,4 @@
-﻿namespace YMH219_KeyEventLogger
+namespace YMH219_KeyEventLogger
 {
     partial class Form1
     {
@@ -28,13 +28,38 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
+            this.lstKayitlar = new System.Windows.Forms.ListBox();
+            this.SuspendLayout();
+            // 
+            // lstKayitlar
+            // 
+            this.lstKayitlar.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lstKayitlar.Font = new System.Drawing.Font("Consolas", 10F);
+            this.lstKayitlar.FormattingEnabled = true;
+            this.lstKayitlar.ItemHeight = 16;
+            this.lstKayitlar.Location = new System.Drawing.Point(0, 0);
+            this.lstKayitlar.Name = "lstKayitlar";
+            this.lstKayitlar.Size = new System.Drawing.Size(584, 361);
+            this.lstKayitlar.TabIndex = 0;
+            // 
+            // Form1
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "Form1";
+            this.ClientSize = new System.Drawing.Size(584, 361);
+            this.Controls.Add(this.lstKayitlar);
+            this.KeyPreview = true;
+            this.MinimumSize = new System.Drawing.Size(400, 300);
+            this.Name = "Form1";
+            this.Text = "Key Event Logger";
+            this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Form1_KeyDown);
+            this.KeyUp += new System.Windows.Forms.KeyEventHandler(this.Form1_KeyUp);
+            this.ResumeLayout(false);
+
         }
 
         #endregion
+
+        private System.Windows.Forms.ListBox lstKayitlar;
     }
 }
-
