@@ -29,6 +29,10 @@ namespace YMH219_KeyEventLogger
         private void InitializeComponent()
         {
             this.lstKayitlar = new System.Windows.Forms.ListBox();
+            this.pnlButonlar = new System.Windows.Forms.Panel();
+            this.btnBaslat = new System.Windows.Forms.Button();
+            this.btnDurdur = new System.Windows.Forms.Button();
+            this.pnlButonlar.SuspendLayout();
             this.SuspendLayout();
             // 
             // lstKayitlar
@@ -39,8 +43,38 @@ namespace YMH219_KeyEventLogger
             this.lstKayitlar.ItemHeight = 16;
             this.lstKayitlar.Location = new System.Drawing.Point(0, 0);
             this.lstKayitlar.Name = "lstKayitlar";
-            this.lstKayitlar.Size = new System.Drawing.Size(584, 361);
+            this.lstKayitlar.Size = new System.Drawing.Size(584, 311);
             this.lstKayitlar.TabIndex = 0;
+            // 
+            // pnlButonlar
+            // 
+            this.pnlButonlar.Controls.Add(this.btnBaslat);
+            this.pnlButonlar.Controls.Add(this.btnDurdur);
+            this.pnlButonlar.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlButonlar.Location = new System.Drawing.Point(0, 311);
+            this.pnlButonlar.Name = "pnlButonlar";
+            this.pnlButonlar.Size = new System.Drawing.Size(584, 50);
+            this.pnlButonlar.TabIndex = 1;
+            // 
+            // btnBaslat
+            // 
+            this.btnBaslat.Location = new System.Drawing.Point(12, 10);
+            this.btnBaslat.Name = "btnBaslat";
+            this.btnBaslat.Size = new System.Drawing.Size(90, 30);
+            this.btnBaslat.TabIndex = 0;
+            this.btnBaslat.Text = "Başlat";
+            this.btnBaslat.UseVisualStyleBackColor = true;
+            this.btnBaslat.Click += new System.EventHandler(this.btnBaslat_Click);
+            // 
+            // btnDurdur
+            // 
+            this.btnDurdur.Location = new System.Drawing.Point(108, 10);
+            this.btnDurdur.Name = "btnDurdur";
+            this.btnDurdur.Size = new System.Drawing.Size(90, 30);
+            this.btnDurdur.TabIndex = 1;
+            this.btnDurdur.Text = "Durdur";
+            this.btnDurdur.UseVisualStyleBackColor = true;
+            this.btnDurdur.Click += new System.EventHandler(this.btnDurdur_Click);
             // 
             // Form1
             // 
@@ -48,12 +82,14 @@ namespace YMH219_KeyEventLogger
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(584, 361);
             this.Controls.Add(this.lstKayitlar);
+            this.Controls.Add(this.pnlButonlar);
             this.KeyPreview = true;
             this.MinimumSize = new System.Drawing.Size(400, 300);
             this.Name = "Form1";
             this.Text = "Key Event Logger";
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Form1_KeyDown);
             this.KeyUp += new System.Windows.Forms.KeyEventHandler(this.Form1_KeyUp);
+            this.pnlButonlar.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -61,5 +97,8 @@ namespace YMH219_KeyEventLogger
         #endregion
 
         private System.Windows.Forms.ListBox lstKayitlar;
+        private System.Windows.Forms.Panel pnlButonlar;
+        private System.Windows.Forms.Button btnBaslat;
+        private System.Windows.Forms.Button btnDurdur;
     }
 }

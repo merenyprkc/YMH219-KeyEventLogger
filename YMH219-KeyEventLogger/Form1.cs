@@ -29,10 +29,31 @@ namespace YMH219_KeyEventLogger
         private void KayitEkle(string tusAdi, string olay)
         {
             KeyLogEntry kayit = logger.Ekle(tusAdi, olay);
+
+            // Kayıt kapalıysa (Başlat'a basılmadıysa) hiçbir şey yapma
+            if (kayit == null)
+            {
+                return;
+            }
+
             lstKayitlar.Items.Add(kayit.ToString());
 
             // Son kayıt görünsün diye listeyi en alta kaydır
             lstKayitlar.TopIndex = lstKayitlar.Items.Count - 1;
+        }
+
+        private void btnBaslat_Click(object sender, EventArgs e)
+        {
+            logger.Baslat();
+
+            // Odak butonda kalmasın, yoksa Boşluk/Enter butonu tetikler
+            ActiveControl = lstKayitlar;
+        }
+
+        private void btnDurdur_Click(object sender, EventArgs e)
+        {
+            logger.Durdur();
+            ActiveControl = lstKayitlar;
         }
     }
 }

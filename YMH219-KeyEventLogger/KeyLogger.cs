@@ -2,19 +2,37 @@ using System.Collections.Generic;
 
 namespace YMH219_KeyEventLogger
 {
-    // Kayıt listesini yöneten sınıf
+    // Kayıt listesini ve kaydın açık/kapalı durumunu yöneten sınıf
     public class KeyLogger
     {
         private readonly List<KeyLogEntry> kayitlar = new List<KeyLogEntry>();
+
+        // Kayıt sadece Başlat'tan sonra alınır
+        public bool Aktif { get; private set; }
 
         public IReadOnlyList<KeyLogEntry> Kayitlar
         {
             get { return kayitlar; }
         }
 
-        // Yeni kaydı listeye ekler ve döndürür
+        public void Baslat()
+        {
+            Aktif = true;
+        }
+
+        public void Durdur()
+        {
+            Aktif = false;
+        }
+
+        // Yeni kaydı listeye ekler; kayıt kapalıysa null döndürür
         public KeyLogEntry Ekle(string tusAdi, string olay)
         {
+            if (!Aktif)
+            {
+                return null;
+            }
+
             KeyLogEntry kayit = new KeyLogEntry(tusAdi, olay);
             kayitlar.Add(kayit);
             return kayit;
