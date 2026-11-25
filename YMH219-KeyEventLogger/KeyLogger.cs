@@ -25,6 +25,12 @@ namespace YMH219_KeyEventLogger
             Aktif = false;
         }
 
+        // Tüm kayıtları siler
+        public void Temizle()
+        {
+            kayitlar.Clear();
+        }
+
         // Yeni kaydı listeye ekler; kayıt kapalıysa null döndürür
         public KeyLogEntry Ekle(string tusAdi, string olay)
         {

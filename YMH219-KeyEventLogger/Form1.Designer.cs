@@ -32,6 +32,7 @@ namespace YMH219_KeyEventLogger
             this.pnlButonlar = new System.Windows.Forms.Panel();
             this.btnBaslat = new System.Windows.Forms.Button();
             this.btnDurdur = new System.Windows.Forms.Button();
+            this.btnTemizle = new System.Windows.Forms.Button();
             this.pnlButonlar.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -50,6 +51,7 @@ namespace YMH219_KeyEventLogger
             // 
             this.pnlButonlar.Controls.Add(this.btnBaslat);
             this.pnlButonlar.Controls.Add(this.btnDurdur);
+            this.pnlButonlar.Controls.Add(this.btnTemizle);
             this.pnlButonlar.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pnlButonlar.Location = new System.Drawing.Point(0, 311);
             this.pnlButonlar.Name = "pnlButonlar";
@@ -76,6 +78,16 @@ namespace YMH219_KeyEventLogger
             this.btnDurdur.UseVisualStyleBackColor = true;
             this.btnDurdur.Click += new System.EventHandler(this.btnDurdur_Click);
             // 
+            // btnTemizle
+            // 
+            this.btnTemizle.Location = new System.Drawing.Point(204, 10);
+            this.btnTemizle.Name = "btnTemizle";
+            this.btnTemizle.Size = new System.Drawing.Size(90, 30);
+            this.btnTemizle.TabIndex = 2;
+            this.btnTemizle.Text = "Temizle";
+            this.btnTemizle.UseVisualStyleBackColor = true;
+            this.btnTemizle.Click += new System.EventHandler(this.btnTemizle_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -100,5 +112,6 @@ namespace YMH219_KeyEventLogger
         private System.Windows.Forms.Panel pnlButonlar;
         private System.Windows.Forms.Button btnBaslat;
         private System.Windows.Forms.Button btnDurdur;
+        private System.Windows.Forms.Button btnTemizle;
     }
 }

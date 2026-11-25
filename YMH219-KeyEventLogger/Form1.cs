@@ -55,5 +55,13 @@ namespace YMH219_KeyEventLogger
             logger.Durdur();
             ActiveControl = lstKayitlar;
         }
+
+        // Ekrandaki ve listedeki kayıtları siler
+        private void btnTemizle_Click(object sender, EventArgs e)
+        {
+            logger.Temizle();
+            lstKayitlar.Items.Clear();
+            ActiveControl = lstKayitlar;
+        }
     }
 }
