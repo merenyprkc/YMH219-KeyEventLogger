@@ -33,6 +33,7 @@ namespace YMH219_KeyEventLogger
             this.btnBaslat = new System.Windows.Forms.Button();
             this.btnDurdur = new System.Windows.Forms.Button();
             this.btnTemizle = new System.Windows.Forms.Button();
+            this.btnKaydet = new System.Windows.Forms.Button();
             this.pnlButonlar.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -52,6 +53,7 @@ namespace YMH219_KeyEventLogger
             this.pnlButonlar.Controls.Add(this.btnBaslat);
             this.pnlButonlar.Controls.Add(this.btnDurdur);
             this.pnlButonlar.Controls.Add(this.btnTemizle);
+            this.pnlButonlar.Controls.Add(this.btnKaydet);
             this.pnlButonlar.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pnlButonlar.Location = new System.Drawing.Point(0, 311);
             this.pnlButonlar.Name = "pnlButonlar";
@@ -88,6 +90,16 @@ namespace YMH219_KeyEventLogger
             this.btnTemizle.UseVisualStyleBackColor = true;
             this.btnTemizle.Click += new System.EventHandler(this.btnTemizle_Click);
             // 
+            // btnKaydet
+            // 
+            this.btnKaydet.Location = new System.Drawing.Point(300, 10);
+            this.btnKaydet.Name = "btnKaydet";
+            this.btnKaydet.Size = new System.Drawing.Size(90, 30);
+            this.btnKaydet.TabIndex = 3;
+            this.btnKaydet.Text = "Kaydet";
+            this.btnKaydet.UseVisualStyleBackColor = true;
+            this.btnKaydet.Click += new System.EventHandler(this.btnKaydet_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -113,5 +125,6 @@ namespace YMH219_KeyEventLogger
         private System.Windows.Forms.Button btnBaslat;
         private System.Windows.Forms.Button btnDurdur;
         private System.Windows.Forms.Button btnTemizle;
+        private System.Windows.Forms.Button btnKaydet;
     }
 }

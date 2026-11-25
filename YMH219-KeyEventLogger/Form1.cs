@@ -1,4 +1,6 @@
 using System;
+using System.IO;
+using System.Text;
 using System.Windows.Forms;
 
 namespace YMH219_KeyEventLogger
@@ -61,6 +63,29 @@ namespace YMH219_KeyEventLogger
         {
             logger.Temizle();
             lstKayitlar.Items.Clear();
+            ActiveControl = lstKayitlar;
+        }
+
+        // Kayıtları seçilen .txt dosyasına yazar
+        private void btnKaydet_Click(object sender, EventArgs e)
+        {
+            using (SaveFileDialog dialog = new SaveFileDialog())
+            {
+                dialog.Filter = "Metin dosyası (*.txt)|*.txt";
+                dialog.FileName = "tus_kayitlari.txt";
+
+                if (dialog.ShowDialog() == DialogResult.OK)
+                {
+                    using (StreamWriter yazici = new StreamWriter(dialog.FileName, false, Encoding.UTF8))
+                    {
+                        foreach (KeyLogEntry kayit in logger.Kayitlar)
+                        {
+                            yazici.WriteLine(kayit.ToString());
+                        }
+                    }
+                }
+            }
+
             ActiveControl = lstKayitlar;
         }
     }
