@@ -34,6 +34,7 @@ namespace YMH219_KeyEventLogger
             this.btnDurdur = new System.Windows.Forms.Button();
             this.btnTemizle = new System.Windows.Forms.Button();
             this.btnKaydet = new System.Windows.Forms.Button();
+            this.lblDurum = new System.Windows.Forms.Label();
             this.pnlButonlar.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -54,6 +55,7 @@ namespace YMH219_KeyEventLogger
             this.pnlButonlar.Controls.Add(this.btnDurdur);
             this.pnlButonlar.Controls.Add(this.btnTemizle);
             this.pnlButonlar.Controls.Add(this.btnKaydet);
+            this.pnlButonlar.Controls.Add(this.lblDurum);
             this.pnlButonlar.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pnlButonlar.Location = new System.Drawing.Point(0, 311);
             this.pnlButonlar.Name = "pnlButonlar";
@@ -100,6 +102,17 @@ namespace YMH219_KeyEventLogger
             this.btnKaydet.UseVisualStyleBackColor = true;
             this.btnKaydet.Click += new System.EventHandler(this.btnKaydet_Click);
             // 
+            // lblDurum
+            // 
+            this.lblDurum.AutoSize = true;
+            this.lblDurum.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblDurum.ForeColor = System.Drawing.Color.Red;
+            this.lblDurum.Location = new System.Drawing.Point(410, 16);
+            this.lblDurum.Name = "lblDurum";
+            this.lblDurum.Size = new System.Drawing.Size(120, 19);
+            this.lblDurum.TabIndex = 4;
+            this.lblDurum.Text = "Kayıt: KAPALI";
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -126,5 +139,6 @@ namespace YMH219_KeyEventLogger
         private System.Windows.Forms.Button btnDurdur;
         private System.Windows.Forms.Button btnTemizle;
         private System.Windows.Forms.Button btnKaydet;
+        private System.Windows.Forms.Label lblDurum;
     }
 }

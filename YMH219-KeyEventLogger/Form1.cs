@@ -1,4 +1,5 @@
 using System;
+using System.Drawing;
 using System.IO;
 using System.Text;
 using System.Windows.Forms;
@@ -44,9 +45,25 @@ namespace YMH219_KeyEventLogger
             lstKayitlar.TopIndex = lstKayitlar.Items.Count - 1;
         }
 
+        // Kayıt durumunu yeşil/kırmızı etiketle gösterir
+        private void DurumGuncelle()
+        {
+            if (logger.Aktif)
+            {
+                lblDurum.Text = "Kayıt: AÇIK";
+                lblDurum.ForeColor = Color.Green;
+            }
+            else
+            {
+                lblDurum.Text = "Kayıt: KAPALI";
+                lblDurum.ForeColor = Color.Red;
+            }
+        }
+
         private void btnBaslat_Click(object sender, EventArgs e)
         {
             logger.Baslat();
+            DurumGuncelle();
 
             // Odak butonda kalmasın, yoksa Boşluk/Enter butonu tetikler
             ActiveControl = lstKayitlar;
@@ -55,6 +72,7 @@ namespace YMH219_KeyEventLogger
         private void btnDurdur_Click(object sender, EventArgs e)
         {
             logger.Durdur();
+            DurumGuncelle();
             ActiveControl = lstKayitlar;
         }
 
