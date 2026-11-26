@@ -94,12 +94,33 @@ namespace YMH219_KeyEventLogger
 
                 if (dialog.ShowDialog() == DialogResult.OK)
                 {
-                    using (StreamWriter yazici = new StreamWriter(dialog.FileName, false, Encoding.UTF8))
+                    try
                     {
-                        foreach (KeyLogEntry kayit in logger.Kayitlar)
+                        using (StreamWriter yazici = new StreamWriter(dialog.FileName, false, Encoding.UTF8))
                         {
-                            yazici.WriteLine(kayit.ToString());
+                            foreach (KeyLogEntry kayit in logger.Kayitlar)
+                            {
+                                yazici.WriteLine(kayit.ToString());
+                            }
                         }
+
+                        MessageBox.Show("Kayıtlar dosyaya yazıldı.", "Bilgi",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    catch (UnauthorizedAccessException)
+                    {
+                        MessageBox.Show("Bu konuma yazma izniniz yok.", "Hata",
+                            MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                    catch (IOException ex)
+                    {
+                        MessageBox.Show("Dosya yazılırken hata oluştu: " + ex.Message, "Hata",
+                            MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Beklenmeyen bir hata oluştu: " + ex.Message, "Hata",
+                            MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
             }
