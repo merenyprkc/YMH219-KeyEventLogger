@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Text;
@@ -81,6 +82,24 @@ namespace YMH219_KeyEventLogger
         {
             logger.Temizle();
             lstKayitlar.Items.Clear();
+            ActiveControl = lstKayitlar;
+        }
+
+        // Toplam tuş sayısını ve en sık kullanılan tuşları gösterir
+        private void btnIstatistik_Click(object sender, EventArgs e)
+        {
+            StringBuilder mesaj = new StringBuilder();
+            mesaj.AppendLine("Toplam tuş sayısı: " + logger.ToplamTusSayisi());
+            mesaj.AppendLine();
+            mesaj.AppendLine("En sık kullanılan tuşlar:");
+
+            foreach (KeyValuePair<string, int> tus in logger.EnSikTuslar(5))
+            {
+                mesaj.AppendLine(tus.Key + ": " + tus.Value);
+            }
+
+            MessageBox.Show(mesaj.ToString(), "İstatistik",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
             ActiveControl = lstKayitlar;
         }
 

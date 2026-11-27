@@ -34,6 +34,7 @@ namespace YMH219_KeyEventLogger
             this.btnDurdur = new System.Windows.Forms.Button();
             this.btnTemizle = new System.Windows.Forms.Button();
             this.btnKaydet = new System.Windows.Forms.Button();
+            this.btnIstatistik = new System.Windows.Forms.Button();
             this.lblDurum = new System.Windows.Forms.Label();
             this.pnlButonlar.SuspendLayout();
             this.SuspendLayout();
@@ -46,7 +47,7 @@ namespace YMH219_KeyEventLogger
             this.lstKayitlar.ItemHeight = 16;
             this.lstKayitlar.Location = new System.Drawing.Point(0, 0);
             this.lstKayitlar.Name = "lstKayitlar";
-            this.lstKayitlar.Size = new System.Drawing.Size(584, 311);
+            this.lstKayitlar.Size = new System.Drawing.Size(700, 311);
             this.lstKayitlar.TabIndex = 0;
             // 
             // pnlButonlar
@@ -55,11 +56,12 @@ namespace YMH219_KeyEventLogger
             this.pnlButonlar.Controls.Add(this.btnDurdur);
             this.pnlButonlar.Controls.Add(this.btnTemizle);
             this.pnlButonlar.Controls.Add(this.btnKaydet);
+            this.pnlButonlar.Controls.Add(this.btnIstatistik);
             this.pnlButonlar.Controls.Add(this.lblDurum);
             this.pnlButonlar.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pnlButonlar.Location = new System.Drawing.Point(0, 311);
             this.pnlButonlar.Name = "pnlButonlar";
-            this.pnlButonlar.Size = new System.Drawing.Size(584, 50);
+            this.pnlButonlar.Size = new System.Drawing.Size(700, 50);
             this.pnlButonlar.TabIndex = 1;
             // 
             // btnBaslat
@@ -102,26 +104,36 @@ namespace YMH219_KeyEventLogger
             this.btnKaydet.UseVisualStyleBackColor = true;
             this.btnKaydet.Click += new System.EventHandler(this.btnKaydet_Click);
             // 
+            // btnIstatistik
+            // 
+            this.btnIstatistik.Location = new System.Drawing.Point(396, 10);
+            this.btnIstatistik.Name = "btnIstatistik";
+            this.btnIstatistik.Size = new System.Drawing.Size(90, 30);
+            this.btnIstatistik.TabIndex = 4;
+            this.btnIstatistik.Text = "İstatistik";
+            this.btnIstatistik.UseVisualStyleBackColor = true;
+            this.btnIstatistik.Click += new System.EventHandler(this.btnIstatistik_Click);
+            // 
             // lblDurum
             // 
             this.lblDurum.AutoSize = true;
             this.lblDurum.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblDurum.ForeColor = System.Drawing.Color.Red;
-            this.lblDurum.Location = new System.Drawing.Point(410, 16);
+            this.lblDurum.Location = new System.Drawing.Point(570, 16);
             this.lblDurum.Name = "lblDurum";
             this.lblDurum.Size = new System.Drawing.Size(120, 19);
-            this.lblDurum.TabIndex = 4;
+            this.lblDurum.TabIndex = 5;
             this.lblDurum.Text = "Kayıt: KAPALI";
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(584, 361);
+            this.ClientSize = new System.Drawing.Size(700, 361);
             this.Controls.Add(this.lstKayitlar);
             this.Controls.Add(this.pnlButonlar);
             this.KeyPreview = true;
-            this.MinimumSize = new System.Drawing.Size(400, 300);
+            this.MinimumSize = new System.Drawing.Size(640, 300);
             this.Name = "Form1";
             this.Text = "Key Event Logger";
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Form1_KeyDown);
@@ -139,6 +151,7 @@ namespace YMH219_KeyEventLogger
         private System.Windows.Forms.Button btnDurdur;
         private System.Windows.Forms.Button btnTemizle;
         private System.Windows.Forms.Button btnKaydet;
+        private System.Windows.Forms.Button btnIstatistik;
         private System.Windows.Forms.Label lblDurum;
     }
 }

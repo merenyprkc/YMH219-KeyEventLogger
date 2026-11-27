@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 
 namespace YMH219_KeyEventLogger
 {
@@ -42,6 +43,24 @@ namespace YMH219_KeyEventLogger
             KeyLogEntry kayit = new KeyLogEntry(tusAdi, olay);
             kayitlar.Add(kayit);
             return kayit;
+        }
+
+        // Toplam tuş sayısı (sadece KeyDown olayları sayılır)
+        public int ToplamTusSayisi()
+        {
+            return kayitlar.Count(k => k.Olay == "KeyDown");
+        }
+
+        // En sık basılan tuşlar ve basılma sayıları
+        public List<KeyValuePair<string, int>> EnSikTuslar(int adet)
+        {
+            return kayitlar
+                .Where(k => k.Olay == "KeyDown")
+                .GroupBy(k => k.TusAdi)
+                .Select(g => new KeyValuePair<string, int>(g.Key, g.Count()))
+                .OrderByDescending(p => p.Value)
+                .Take(adet)
+                .ToList();
         }
     }
 }
