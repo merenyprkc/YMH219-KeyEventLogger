@@ -15,6 +15,7 @@ namespace YMH219_KeyEventLogger
         public Form1()
         {
             InitializeComponent();
+            DurumGuncelle();
         }
 
         // Tuşa basıldığında çalışır (sadece bu form odaktayken)
@@ -41,14 +42,25 @@ namespace YMH219_KeyEventLogger
             }
 
             lstKayitlar.Items.Add(kayit.ToString());
+            DurumGuncelle();
 
             // Son kayıt görünsün diye listeyi en alta kaydır
             lstKayitlar.TopIndex = lstKayitlar.Items.Count - 1;
         }
 
-        // Kayıt durumunu yeşil/kırmızı etiketle gösterir
+        // Kayıt durumu etiketini ve butonların etkin/pasif durumunu günceller
         private void DurumGuncelle()
         {
+            // Kayıt açıkken Başlat, kapalıyken Durdur pasif olur
+            btnBaslat.Enabled = !logger.Aktif;
+            btnDurdur.Enabled = logger.Aktif;
+
+            // Kayıt yokken Temizle, Kaydet ve İstatistik pasif olur
+            bool kayitVar = logger.Kayitlar.Count > 0;
+            btnTemizle.Enabled = kayitVar;
+            btnKaydet.Enabled = kayitVar;
+            btnIstatistik.Enabled = kayitVar;
+
             if (logger.Aktif)
             {
                 lblDurum.Text = "Kayıt: AÇIK";
@@ -82,6 +94,7 @@ namespace YMH219_KeyEventLogger
         {
             logger.Temizle();
             lstKayitlar.Items.Clear();
+            DurumGuncelle();
             ActiveControl = lstKayitlar;
         }
 

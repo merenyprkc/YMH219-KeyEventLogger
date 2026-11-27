@@ -116,6 +116,7 @@ namespace YMH219_KeyEventLogger
             // 
             // lblDurum
             // 
+            this.lblDurum.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblDurum.AutoSize = true;
             this.lblDurum.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblDurum.ForeColor = System.Drawing.Color.Red;
