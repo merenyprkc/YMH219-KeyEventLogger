@@ -2,8 +2,8 @@
 
 YMH219 Nesne Tabanlı Programlama dersi için hazırlanmış, eğitim amaçlı bir Windows Forms uygulamasıdır. Uygulama, yalnızca kendi penceresi açıkken basılan tuşları ve zamanlarını listeler.
 
-**Ad Soyad:** ...........................
-**Öğrenci No:** ...........................
+**Ad Soyad:** Muhammed Eren Yaprakcı  
+**Öğrenci No:** 250542006
 
 ## Teknolojiler
 
